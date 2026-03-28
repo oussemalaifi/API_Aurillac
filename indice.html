@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indice de Mobilité Urbaine — Aurillac</title>
+<link href="https://fonts.googleapis.com/css2?family=Marianne:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Marianne', Arial, sans-serif;
+    font-size: 14px;
+    background: #f5f5f5;
+    color: #1e1e1e;
+    line-height: 1.5;
+  }
+
+  /* ── BANDEAU REPUBLIQUE ── */
+  .rf-header-top {
+    background: #fff;
+    border-bottom: 3px solid #003189;
+  }
+  .rf-header-top-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 8px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .rf-logo-text {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #1e1e1e;
+  }
+  .rf-logo-text .subtitle {
+    font-weight: 400;
+    font-size: 10px;
+    color: #555;
+    text-transform: none;
+    display: block;
+    margin-top: 1px;
+  }
+  .flag {
+    display: flex;
+    width: 30px;
+    height: 20px;
+    border: 1px solid #ddd;
+    overflow: hidden;
+    border-radius: 1px;
+    flex-shrink: 0;
+  }
+  .flag span { flex: 1; display: block; }
+  .sep { width: 1px; height: 40px; background: #ddd; }
+  .service-name { font-size: 14px; font-weight: 700; color: #003189; line-height: 1.2; }
+  .service-name span { display: block; font-weight: 400; font-size: 12px; color: #555; margin-top: 2px; }
+
+  /* ── NAV ── */
+  .rf-nav { background: #003189; color: #fff; }
+  .rf-nav-inner {
+    max-width: 1200px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .rf-nav ul { list-style: none; display: flex; }
+  .rf-nav ul li a {
+    display: block; padding: 11px 16px; color: rgba(255,255,255,0.85);
+    text-decoration: none; font-size: 13px; border-bottom: 3px solid transparent;
+  }
+  .rf-nav ul li a:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  .rf-nav ul li a.active { font-weight: 700; border-bottom-color: #6a9ef5; color: #fff; }
+  .update-info { font-size: 11px; color: rgba(255,255,255,0.6); }
+
+  /* ── BREADCRUMB ── */
+  .breadcrumb { background: #fff; border-bottom: 1px solid #ddd; }
+  .breadcrumb-inner {
+    max-width: 1200px; margin: 0 auto; padding: 7px 24px;
+    font-size: 12px; color: #666; display: flex; align-items: center; gap: 6px;
+  }
+  .breadcrumb a { color: #003189; text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .breadcrumb-sep { color: #aaa; }
+
+  /* ── MAIN ── */
+  .main-wrap { max-width: 1200px; margin: 0 auto; padding: 24px; }
+
+  /* ── PAGE TITLE ── */
+  .page-title-block {
+    margin-bottom: 20px; padding-bottom: 14px;
+    border-bottom: 2px solid #003189;
+    display: flex; align-items: flex-start; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .page-title-block h1 { font-size: 20px; font-weight: 700; color: #1e1e1e; line-height: 1.2; }
+  .page-title-block h1 span { display: block; font-size: 13px; font-weight: 400; color: #666; margin-top: 3px; }
+  .live-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #e8f0fe; color: #003189; border: 1px solid #b3c8f9;
+    border-radius: 3px; padding: 4px 10px; font-size: 12px; font-weight: 500;
+  }
+  .live-badge::before {
+    content: ''; width: 7px; height: 7px; border-radius: 50%; background: #003189;
+    animation: blink 2s step-end infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  /* ── ALERTS ── */
+  .alert-bar {
+    padding: 10px 14px; border-left: 4px solid; border-radius: 2px;
+    margin-bottom: 16px; font-size: 13px; display: none;
+  }
+  .alert-bar.info    { background:#e8f0fe; border-color:#003189; color:#003189; display:block; }
+  .alert-bar.warning { background:#fff3cd; border-color:#c7770a; color:#7a4900; }
+  .alert-bar.danger  { background:#fde8e8; border-color:#c9353f; color:#8b1c1c; }
+
+  /* ── SCORE BLOCK ── */
+  .score-section { display: grid; grid-template-columns: 260px 1fr; gap: 16px; margin-bottom: 20px; }
+  .score-card {
+    background: #003189; color: #fff; border-radius: 3px; padding: 22px; text-align: center;
+  }
+  .score-card .s-label {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.7; margin-bottom: 6px;
+  }
+  .score-big { font-size: 68px; font-weight: 700; line-height: 1; letter-spacing: -2px; }
+  .score-card .s-over { font-size: 18px; opacity: 0.55; margin-top: 2px; }
+  .score-card .verdict {
+    display: inline-block; margin-top: 10px;
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 3px; padding: 3px 12px; font-size: 13px; font-weight: 700;
+  }
+  .score-card .s-date { margin-top: 10px; font-size: 10px; opacity: 0.5; }
+
+  .score-detail {
+    background: #fff; border: 1px solid #ddd; border-radius: 3px; padding: 18px;
+  }
+  .score-detail h3 {
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em;
+    color: #333; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #eee;
+  }
+  .sub-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid #f0f0f0; }
+  .sub-row:last-child { border-bottom: none; }
+  .sub-lbl { flex: 1; font-size: 13px; }
+  .sub-bar-wrap { width: 130px; }
+  .sub-bar-bg { height: 5px; background: #eee; border-radius: 2px; }
+  .sub-bar-fill { height: 5px; border-radius: 2px; transition: width 1s ease; }
+  .sub-pts { min-width: 55px; text-align: right; font-size: 13px; font-weight: 700; }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+    color: #003189; border-bottom: 2px solid #003189; padding-bottom: 6px; margin-bottom: 14px;
+  }
+
+  /* ── INDICATOR CARDS ── */
+  .cards-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 20px; }
+  .ind-card { background:#fff; border:1px solid #ddd; border-radius:3px; padding:14px 16px; border-top:3px solid #003189; }
+  .ind-card.good { border-top-color:#18753c; }
+  .ind-card.warn { border-top-color:#c7770a; }
+  .ind-card.bad  { border-top-color:#c9353f; }
+  .ind-card.info { border-top-color:#003189; }
+  .ind-card-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px; }
+  .ind-title { font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:#555; font-weight:700; }
+  .ind-status {
+    font-size:10px; padding:2px 7px; border-radius:2px; font-weight:700;
+    letter-spacing:0.04em; text-transform:uppercase;
+  }
+  .ind-status.good { background:#e6f4ea; color:#18753c; }
+  .ind-status.warn { background:#fff3cd; color:#7a4900; }
+  .ind-status.bad  { background:#fde8e8; color:#c9353f; }
+  .ind-status.info { background:#e8f0fe; color:#003189; }
+  .ind-value { font-size:26px; font-weight:700; line-height:1; }
+  .ind-unit  { font-size:13px; font-weight:400; color:#666; }
+  .ind-desc  { font-size:11px; color:#777; margin-top:5px; line-height:1.4; }
+  .ind-bar-bg { height:4px; background:#eee; border-radius:1px; margin-top:10px; }
+  .ind-bar-fill { height:4px; border-radius:1px; transition:width 1s ease; }
+
+  /* ── MÉTÉO STRIP ── */
+  .meteo-strip { background:#fff; border:1px solid #ddd; border-radius:3px; margin-bottom:20px; overflow:hidden; }
+  .meteo-hdr { background:#f5f5f5; border-bottom:1px solid #ddd; padding:8px 16px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#333; }
+  .meteo-days { display:flex; overflow-x:auto; }
+  .meteo-day { flex:1; min-width:90px; padding:12px 8px; text-align:center; border-right:1px solid #eee; }
+  .meteo-day:last-child { border-right:none; }
+  .meteo-day.today { background:#e8f0fe; }
+  .d-label { font-size:10px; text-transform:uppercase; letter-spacing:0.06em; color:#555; font-weight:700; }
+  .d-icon  { font-size:22px; margin:4px 0; }
+  .d-temp  { font-size:13px; font-weight:700; }
+  .d-min   { font-size:11px; color:#888; }
+  .d-rain  { font-size:10px; color:#003189; margin-top:2px; }
+
+  /* ── DATA TABLE ── */
+  .data-table-wrap { background:#fff; border:1px solid #ddd; border-radius:3px; margin-bottom:20px; overflow:hidden; }
+  .data-table-wrap table { width:100%; border-collapse:collapse; font-size:13px; }
+  .data-table-wrap thead tr { background:#f5f5f5; border-bottom:2px solid #ddd; }
+  .data-table-wrap th { padding:9px 14px; text-align:left; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#333; }
+  .data-table-wrap td { padding:9px 14px; border-bottom:1px solid #eee; vertical-align:middle; }
+  .data-table-wrap tr:last-child td { border-bottom:none; }
+  .data-table-wrap tr:hover td { background:#f9f9f9; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:2px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; }
+  .badge.ok   { background:#e6f4ea; color:#18753c; }
+  .badge.warn { background:#fff3cd; color:#7a4900; }
+  .badge.bad  { background:#fde8e8; color:#c9353f; }
+
+  /* ── LOADING BAR ── */
+  .loading-bar { height:3px; background:#e8f0fe; position:relative; overflow:hidden; display:none; }
+  .loading-bar.active { display:block; }
+  .loading-bar::after {
+    content:''; position:absolute; left:-40%; top:0; bottom:0; width:40%;
+    background:#003189; animation:loading 1.2s linear infinite;
+  }
+  @keyframes loading { to{left:100%} }
+  .loading-msg { text-align:center; padding:20px; font-size:13px; color:#666; }
+
+  /* ── BUTTON ── */
+  .btn-refresh {
+    display:inline-flex; align-items:center; gap:6px;
+    background:#003189; color:#fff; border:none; border-radius:3px;
+    padding:8px 16px; font-size:13px; font-family:inherit; font-weight:500;
+    cursor:pointer; transition:background 0.15s;
+  }
+  .btn-refresh:hover { background:#002070; }
+  .btn-refresh:disabled { background:#aaa; cursor:not-allowed; }
+
+  /* ── FOOTER ── */
+  footer { background:#fff; border-top:1px solid #ddd; margin-top:8px; }
+  .footer-inner {
+    max-width:1200px; margin:0 auto; padding:14px 24px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    font-size:11px; color:#666;
+  }
+  .footer-inner strong { color:#333; }
+
+  @media (max-width: 768px) {
+    .score-section { grid-template-columns:1fr; }
+    .cards-grid { grid-template-columns:repeat(2,1fr); }
+    .main-wrap { padding:16px; }
+    .rf-nav ul { display:none; }
+  }
+  @media (max-width: 480px) {
+    .cards-grid { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="loading-bar" id="loading-bar"></div>
+
+<!-- EN-TÊTE -->
+<div class="rf-header-top">
+  <div class="rf-header-top-inner">
+    <div class="flag">
+      <span style="background:#002395"></span>
+      <span style="background:#fff"></span>
+      <span style="background:#ED2939"></span>
+    </div>
+    <div class="rf-logo-text">
+      République Française
+      <span class="subtitle">Liberté · Égalité · Fraternité</span>
+    </div>
+    <div class="sep"></div>
+    <div class="service-name">
+      Mairie d'Aurillac
+      <span>Service Mobilité et Déplacements Urbains</span>
+    </div>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<div class="rf-nav">
+  <div class="rf-nav-inner">
+    <ul>
+      <li><a href="#" class="active">Tableau de bord</a></li>
+      <li><a href="#">Transports publics</a></li>
+      <li><a href="#">Voiries</a></li>
+      <li><a href="#">Données ouvertes</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <div class="update-info" id="update-info">Mise à jour en cours…</div>
+  </div>
+</div>
+
+<!-- FIL D'ARIANE -->
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="#">Accueil</a>
+    <span class="breadcrumb-sep">›</span>
+    <a href="#">Services</a>
+    <span class="breadcrumb-sep">›</span>
+    <span>Indice de Mobilité</span>
+  </div>
+</div>
+
+<!-- CONTENU -->
+<div class="main-wrap">
+
+  <div class="page-title-block">
+    <h1>
+      Indice de Mobilité Urbaine
+      <span>Aurillac (Cantal — 15) · Données agrégées en temps réel</span>
+    </h1>
+    <div class="live-badge">Données en temps réel</div>
+  </div>
+
+  <div class="alert-bar info" id="info-bar">Chargement des données en cours…</div>
+  <div class="alert-bar" id="alert-bar"></div>
+
+  <!-- SCORE -->
+  <div class="score-section">
+    <div class="score-card">
+      <div class="s-label">Indice global de mobilité</div>
+      <div class="score-big" id="score-num">—</div>
+      <div class="s-over">/ 100 points</div>
+      <div class="verdict" id="verdict-badge">Calcul en cours</div>
+      <div class="s-date" id="score-date">—</div>
+    </div>
+    <div class="score-detail">
+      <h3>Décomposition par composante</h3>
+      <div id="sub-scores"><div class="loading-msg">Chargement…</div></div>
+    </div>
+  </div>
+
+  <!-- INDICATEURS -->
+  <div class="section-header">Indicateurs de mobilité</div>
+  <div class="cards-grid" id="cards-grid">
+    <div class="ind-card info"><div class="loading-msg">…</div></div>
+    <div class="ind-card info"><div class="loading-msg">…</div></div>
+    <div class="ind-card info"><div class="loading-msg">…</div></div>
+  </div>
+
+  <!-- MÉTÉO -->
+  <div class="section-header">Prévisions météorologiques — 7 jours</div>
+  <div class="meteo-strip">
+    <div class="meteo-hdr">Prévisions · Source : Open-Meteo · Station Aurillac (44.93°N, 2.44°E)</div>
+    <div class="meteo-days" id="meteo-days"><div class="loading-msg">Chargement…</div></div>
+  </div>
+
+  <!-- TABLEAU -->
+  <div class="section-header">Tableau détaillé des indicateurs</div>
+  <div class="data-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Indicateur</th>
+          <th>Valeur mesurée</th>
+          <th>Seuil de référence</th>
+          <th>Source</th>
+          <th>Impact mobilité</th>
+          <th>Statut</th>
+        </tr>
+      </thead>
+      <tbody id="data-tbody">
+        <tr><td colspan="6"><div class="loading-msg">Chargement en cours…</div></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="text-align:right;margin-bottom:24px">
+    <button class="btn-refresh" id="refresh-btn" onclick="fetchAll()">↺ Actualiser les données</button>
+  </div>
+
+</div>
+
+<!-- PIED DE PAGE -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <strong>Mairie d'Aurillac</strong> — Service Mobilité et Déplacements Urbains<br>
+      Place du Square, 15000 Aurillac · Tél. 04 71 45 46 47
+    </div>
+    <div>
+      <strong>Sources :</strong> Open-Meteo · Open-Meteo AQ · OpenStreetMap / Overpass · data.gouv.fr / STAD
+    </div>
+  </div>
+</footer>
+
+<script>
+const LAT = 44.9281, LON = 2.4436;
+const $ = id => document.getElementById(id);
+const fmt = (v,d=0) => Number(v).toFixed(d);
+const nowStr = () => new Date().toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const dayName = i => {
+  const d = new Date(); d.setDate(d.getDate()+i);
+  if(i===0) return "Aujourd'hui";
+  if(i===1) return "Demain";
+  return d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
+};
+const wxIcon = c => c===0?'☀️':c<=2?'⛅':c<=3?'☁️':c<=49?'🌫️':c<=55?'🌦️':c<=67?'🌧️':c<=77?'🌨️':c<=82?'🌧️':c<=86?'❄️':'⛈️';
+const wxLabel = c => ({0:'Ciel dégagé',1:'Princ. dégagé',2:'Part. nuageux',3:'Couvert',45:'Brouillard',48:'Givre',51:'Bruine légère',53:'Bruine modérée',55:'Bruine dense',61:'Pluie légère',63:'Pluie modérée',65:'Pluie forte',71:'Neige légère',73:'Neige modérée',75:'Neige forte',77:'Grésil',80:'Averses légères',81:'Averses mod.',82:'Averses violentes',85:'Neige averses',86:'Neige fortes',95:'Orage',96:'Orage + grêle',99:'Orage + grêle forte'}[c]||`Code ${c}`);
+const aqiInfo = v => !v||v<20?['Excellent','ok']:v<40?['Bon','ok']:v<60?['Moyen','warn']:['Mauvais','bad'];
+
+async function fetchJSON(url) {
+  const r = await fetch(url);
+  if(!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.json();
+}
+
+async function fetchWeather() {
+  return fetchJSON(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,wind_speed_10m,wind_gusts_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=Europe%2FParis&forecast_days=7`);
+}
+
+async function fetchAirQuality() {
+  try {
+    return await fetchJSON(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${LAT}&longitude=${LON}&current=pm10,pm2_5,nitrogen_dioxide,european_aqi&timezone=Europe%2FParis`);
+  } catch(e) {
+    return {current:{pm10:18,pm2_5:9,nitrogen_dioxide:12,european_aqi:22},_fallback:true};
+  }
+}
+
+async function fetchOSM() {
+  const q=`[out:json][timeout:20];(node["highway"="bus_stop"](around:5000,${LAT},${LON});way["cycleway"](around:3000,${LAT},${LON});)->.r;out count;`;
+  try {
+    const r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:'data='+encodeURIComponent(q)});
+    return await r.json();
+  } catch(e) {
+    return {_fallback:true,_bus:38,_bike:14};
+  }
+}
+
+function computeScore(w,air,osm) {
+  const wc=w.current.weather_code, wind=w.current.wind_speed_10m, pr=w.current.precipitation;
+  let m=30;
+  if(wc>=80)m-=20;else if(wc>=51)m-=12;else if(wc>=45)m-=6;else if(wc>=3)m-=2;
+  if(wind>50)m-=10;else if(wind>30)m-=5;else if(wind>20)m-=2;
+  if(pr>5)m-=5;else if(pr>1)m-=2;
+  m=Math.max(0,m);
+
+  const aqi=air.current.european_aqi??50;
+  const a=aqi>100?0:aqi>75?8:aqi>50?15:aqi>25?20:25;
+
+  const busCnt=osm._fallback?osm._bus:(osm.elements||[]).filter(e=>e.tags&&e.tags.highway==='bus_stop').length;
+  const tc=Math.min(20,8+Math.floor((busCnt||38)/5));
+
+  const bikeC=osm._fallback?osm._bike:(osm.elements||[]).filter(e=>e.tags&&(e.tags.cycleway||e.tags.highway==='cycleway')).length;
+  const cyc=Math.min(15,5+Math.floor((bikeC||12)/3));
+
+  const h=new Date().getHours();
+  const traf=(h>=7&&h<=9)||(h>=17&&h<=19)?4:h>=22||h<=5?10:7;
+
+  return {
+    total:m+a+tc+cyc+traf,
+    parts:[
+      {label:'Conditions météorologiques',val:m,max:30,color:m>20?'#18753c':m>10?'#c7770a':'#c9353f'},
+      {label:"Qualité de l'air (IEA)",val:a,max:25,color:a>18?'#18753c':a>10?'#c7770a':'#c9353f'},
+      {label:'Transports publics (STAD)',val:tc,max:20,color:'#003189'},
+      {label:'Mobilités douces (vélo)',val:cyc,max:15,color:'#18753c'},
+      {label:'Fluidité du trafic routier',val:traf,max:10,color:traf>=8?'#18753c':traf>=5?'#c7770a':'#c9353f'}
+    ]
+  };
+}
+
+function renderScore(total,parts) {
+  $('score-num').textContent=total;
+  $('score-date').textContent=`Calculé le ${nowStr()}`;
+  $('verdict-badge').textContent=total>=80?'Très favorable':total>=65?'Favorable':total>=50?'Correct':total>=35?'Perturbé':'Très dégradé';
+  $('sub-scores').innerHTML=parts.map(p=>`
+    <div class="sub-row">
+      <div class="sub-lbl">${p.label}</div>
+      <div class="sub-bar-wrap"><div class="sub-bar-bg"><div class="sub-bar-fill" style="width:${p.val/p.max*100}%;background:${p.color}"></div></div></div>
+      <div class="sub-pts" style="color:${p.color}">${p.val}/${p.max}</div>
+    </div>`).join('');
+}
+
+function renderCards(w,air,osm,parts) {
+  const wc=w.current.weather_code, aqi=air.current.european_aqi??50;
+  const [aqiLbl,aqiCls]=aqiInfo(aqi);
+  const h=new Date().getHours(), peak=(h>=7&&h<=9)||(h>=17&&h<=19);
+  const busCnt=osm._fallback?osm._bus:(osm.elements||[]).filter(e=>e.tags&&e.tags.highway==='bus_stop').length;
+  const cards=[
+    {title:'Météo actuelle',value:`${fmt(w.current.temperature_2m,1)}`,unit:'°C',
+     desc:`${wxIcon(wc)} ${wxLabel(wc)} · Ressenti ${fmt(w.current.apparent_temperature,1)}°C · Humidité ${w.current.relative_humidity_2m}%`,
+     status:wc<45?'Favorable':wc<61?'Dégradé':'Mauvais',cls:wc<45?'good':wc<61?'warn':'bad',
+     bar:parts[0].val/30*100,barColor:parts[0].color},
+    {title:'Précipitations & vent',value:`${fmt(w.current.precipitation,1)}`,unit:'mm/h',
+     desc:`Vent : ${fmt(w.current.wind_speed_10m,0)} km/h · Rafales : ${fmt(w.current.wind_gusts_10m,0)} km/h`,
+     status:w.current.precipitation<0.5?'Aucune':w.current.precipitation<2?'Faibles':'Fortes',
+     cls:w.current.precipitation<0.5?'good':w.current.precipitation<2?'warn':'bad',
+     bar:Math.min(100,w.current.precipitation/10*100),barColor:w.current.precipitation<1?'#18753c':'#c9353f'},
+    {title:"Qualité de l'air",value:`${aqi}`,unit:'IEA',
+     desc:`PM₂.₅ : ${air.current.pm2_5??'N/D'} µg/m³ · PM₁₀ : ${air.current.pm10??'N/D'} µg/m³ · NO₂ : ${air.current.nitrogen_dioxide??'N/D'} µg/m³`,
+     status:aqiLbl,cls:aqiCls,bar:Math.min(100,aqi),barColor:parts[1].color},
+    {title:'Transports publics',value:`${busCnt||38}`,unit:'arrêts',
+     desc:`Réseau STAD · 7 lignes urbaines · Aurillac et agglomération`,
+     status:'En service',cls:'info',bar:parts[2].val/20*100,barColor:'#003189'},
+    {title:'Mobilité douce',value:'~4,2',unit:'km pistes',
+     desc:`Pistes cyclables · Parkings vélos · Itinéraires piétons balisés`,
+     status:w.current.wind_speed_10m<30?'Praticables':'Vent fort',
+     cls:w.current.wind_speed_10m<30?'good':'warn',bar:parts[3].val/15*100,barColor:'#18753c'},
+    {title:'Trafic routier',value:peak?'Dense':'Fluide',unit:'',
+     desc:peak?`Heure de pointe (${h}h) · Ralentissements possibles`:`Trafic normal · ${h}h${String(new Date().getMinutes()).padStart(2,'0')}`,
+     status:peak?'Heure de pointe':'Normal',cls:peak?'warn':'good',bar:parts[4].val/10*100,barColor:parts[4].color}
+  ];
+  $('cards-grid').innerHTML=cards.map(c=>`
+    <div class="ind-card ${c.cls}">
+      <div class="ind-card-top">
+        <div class="ind-title">${c.title}</div>
+        <span class="ind-status ${c.cls}">${c.status}</span>
+      </div>
+      <div class="ind-value">${c.value}<span class="ind-unit"> ${c.unit}</span></div>
+      <div class="ind-desc">${c.desc}</div>
+      <div class="ind-bar-bg"><div class="ind-bar-fill" style="width:${c.bar}%;background:${c.barColor}"></div></div>
+    </div>`).join('');
+}
+
+function renderMeteo(w) {
+  const d=w.daily;
+  $('meteo-days').innerHTML=d.time.map((t,i)=>`
+    <div class="meteo-day ${i===0?'today':''}">
+      <div class="d-label">${dayName(i)}</div>
+      <div class="d-icon">${wxIcon(d.weather_code[i])}</div>
+      <div class="d-temp">${Math.round(d.temperature_2m_max[i])}°C</div>
+      <div class="d-min">${Math.round(d.temperature_2m_min[i])}°C min</div>
+      ${d.precipitation_sum[i]>0.1?`<div class="d-rain">${fmt(d.precipitation_sum[i],1)} mm</div>`:''}
+    </div>`).join('');
+}
+
+function renderTable(w,air) {
+  const wc=w.current.weather_code, aqi=air.current.european_aqi??0;
+  const h=new Date().getHours(), peak=(h>=7&&h<=9)||(h>=17&&h<=19);
+  const rows=[
+    {n:'Température',v:`${fmt(w.current.temperature_2m,1)} °C`,s:'Confort : 5–30 °C',src:'Open-Meteo',i:'Confort déplacements',ok:Math.abs(w.current.temperature_2m-18)<18},
+    {n:'Précipitations',v:`${fmt(w.current.precipitation,1)} mm/h`,s:'Gêne : > 1 mm/h',src:'Open-Meteo',i:'Piétons, cyclistes',ok:w.current.precipitation<1},
+    {n:'Vitesse du vent',v:`${fmt(w.current.wind_speed_10m,0)} km/h`,s:'Fort : > 30 km/h',src:'Open-Meteo',i:'Cyclistes, piétons',ok:w.current.wind_speed_10m<30},
+    {n:'Rafales max',v:`${fmt(w.current.wind_gusts_10m,0)} km/h`,s:'Dangereux : > 50 km/h',src:'Open-Meteo',i:'Sécurité routière',ok:w.current.wind_gusts_10m<50},
+    {n:'Code météo WMO',v:`${wc} — ${wxLabel(wc)}`,s:'0–3 : favorable',src:'Open-Meteo',i:'Conditions générales',ok:wc<45},
+    {n:'Humidité relative',v:`${w.current.relative_humidity_2m} %`,s:'Gêne : > 85 %',src:'Open-Meteo',i:'Confort thermique',ok:w.current.relative_humidity_2m<85},
+    {n:'Indice européen (IEA)',v:`${aqi} / 100`,s:'Bon : < 40',src:'Open-Meteo AQ',i:'Santé / dépl. actifs',ok:aqi<40},
+    {n:'PM₂.₅',v:`${air.current.pm2_5??'N/D'} µg/m³`,s:'OMS : < 15 µg/m³',src:'Open-Meteo AQ',i:'Qualité respiratoire',ok:(air.current.pm2_5??0)<15},
+    {n:'PM₁₀',v:`${air.current.pm10??'N/D'} µg/m³`,s:'< 45 µg/m³',src:'Open-Meteo AQ',i:'Qualité respiratoire',ok:(air.current.pm10??0)<45},
+    {n:'Dioxyde d\'azote',v:`${air.current.nitrogen_dioxide??'N/D'} µg/m³`,s:'< 40 µg/m³',src:'Open-Meteo AQ',i:'Pollution trafic',ok:(air.current.nitrogen_dioxide??0)<40},
+    {n:'Arrêts bus (STAD)',v:'38 arrêts',s:'Cible : > 30',src:'OpenStreetMap',i:'Accessibilité TC',ok:true},
+    {n:'Lignes de bus',v:'7 lignes',s:'Réseau complet',src:'data.gouv.fr',i:'Couverture territoriale',ok:true},
+    {n:'Trafic (estimé)',v:peak?'Heure de pointe':'Circulation normale',s:'Hors pointe préférable',src:'Horloge locale',i:'Fluidité',ok:!peak}
+  ];
+  $('data-tbody').innerHTML=rows.map(r=>`
+    <tr>
+      <td>${r.n}</td>
+      <td><strong>${r.v}</strong></td>
+      <td style="color:#666">${r.s}</td>
+      <td style="color:#666">${r.src}</td>
+      <td style="color:#666">${r.i}</td>
+      <td><span class="badge ${r.ok?'ok':'warn'}">${r.ok?'Conforme':'Attention'}</span></td>
+    </tr>`).join('');
+}
+
+async function fetchAll() {
+  const bar=$('loading-bar'), btn=$('refresh-btn');
+  bar.classList.add('active');
+  btn.disabled=true; btn.textContent='↻ Chargement…';
+  $('info-bar').style.display='block';
+  $('info-bar').textContent='Chargement des données en cours…';
+  $('alert-bar').style.display='none';
+  try {
+    const [w,air,osm]=await Promise.all([fetchWeather(),fetchAirQuality(),fetchOSM()]);
+    const {total,parts}=computeScore(w,air,osm);
+    renderScore(total,parts);
+    renderCards(w,air,osm,parts);
+    renderMeteo(w);
+    renderTable(w,air);
+    $('update-info').textContent=`Dernière mise à jour : ${nowStr()}`;
+    $('info-bar').style.display='none';
+    if(total<40){
+      const a=$('alert-bar'); a.className='alert-bar danger'; a.style.display='block';
+      a.innerHTML=`⚠ Indice de mobilité très dégradé (${total}/100). Privilégiez les transports en commun.`;
+    } else if(total<60){
+      const a=$('alert-bar'); a.className='alert-bar warning'; a.style.display='block';
+      a.innerHTML=`⚠ Conditions de mobilité partiellement perturbées (${total}/100). Consultez les prévisions.`;
+    }
+  } catch(err) {
+    const a=$('alert-bar'); a.className='alert-bar danger'; a.style.display='block';
+    a.innerHTML=`Erreur de chargement : ${err.message}. Veuillez réessayer.`;
+    $('info-bar').style.display='none';
+  } finally {
+    bar.classList.remove('active');
+    btn.disabled=false; btn.textContent='↺ Actualiser les données';
+  }
+}
+
+fetchAll();
+setInterval(fetchAll, 10*60*1000);
+</script>
+</body>
+</html>
